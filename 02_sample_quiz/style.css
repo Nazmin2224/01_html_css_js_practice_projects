@@ -1,0 +1,44 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  padding: 20px;
+}
+
+.quiz-container {
+  max-width: 700px;
+  margin: auto;
+  background: white;
+  padding: 20px;
+  border-radius: 5px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+  text-align: center;
+  color: #333;
+}
+
+.question-block {
+  margin-bottom: 20px;
+}
+
+.option {
+  margin: 5px 0;
+}
+
+.feedback {
+  margin-top: 5px;
+  font-weight: bold;
+}
+
+#submitButton {
+  padding: 10px 15px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#score {
+  margin-top: 20px;
+  font-weight: bold;
+  font-size: 18px;
+}
