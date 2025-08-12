@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Async/Await Dictionary</title>
+  <style>
+    body {
+      font-family: Arial;
+      padding: 20px;
+    }
+    #result {
+      margin-top: 20px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      max-width: 400px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Mini Dictionary (Modern Way)</h2>
+
+  <input type="text" id="wordInput" placeholder="Type a word...">
+  <button onclick="searchMeaning()">Search</button>
+
+  <div id="result"></div>
+
+  <script>
+    async function searchMeaning() {
+      const word = document.getElementById("wordInput").value.trim();
+      const resultDiv = document.getElementById("result");
+
+      // Clear old result
+      resultDiv.innerHTML = "";
+
+      if (word === "") {
+        resultDiv.innerHTML = "<p style='color:red;'>Please type a word.</p>";
+        return;
+      }
+
+      const url = `https://api.dictionaryapi.dev/api/v2/entries/en/${word}`;
+
+      try {
+        const response = await fetch(url);
+
+        if (!response.ok) {
+          throw new Error("Word not found");
+        }
+
+        const data = await response.json();
+        const meaning = data[0].meanings[0].definitions[0].definition;
+
+        resultDiv.innerHTML = `
+          <p><strong>${word}</strong>: ${meaning}</p>
+        `;
+      } catch (error) {
+        resultDiv.innerHTML = `<p style='color:red;'>${error.message}</p>`;
+      }
+    }
+  </script>
+
+</body>
+</html>

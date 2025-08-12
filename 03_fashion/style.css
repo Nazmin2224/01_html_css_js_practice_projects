@@ -1,0 +1,107 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Lora', serif;
+    background-color: #fffafc;
+    color: #333;
+  }
+  
+  .navbar {
+    background: #111;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 10;
+  }
+  
+  .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    font-family: 'Playfair Display', serif;
+  }
+  
+  .nav-links a {
+    color: #fff;
+    text-decoration: none;
+    margin-left: 1.5rem;
+    transition: color 0.3s;
+  }
+  
+  .nav-links a:hover {
+    color: gold;
+  }
+  
+  .menu-icon {
+    display: none;
+  }
+  
+  .hero {
+    padding-top: 100px;
+    text-align: center;
+    background: url('fashion-bg.jpg') no-repeat center/cover;
+    height: 80vh;
+    color: #fff;
+  }
+  
+  .hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+  }
+  
+  .shop-btn {
+    padding: 0.7rem 2rem;
+    border: none;
+    background-color: gold;
+    color: #111;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  
+  .shop-btn:hover {
+    background-color: #f4d03f;
+  }
+  
+  .scroll-text {
+    background: #111;
+    color: #fff;
+    padding: 0.5rem;
+    white-space: nowrap;
+    overflow: hidden;
+    animation: scroll 15s linear infinite;
+  }
+  
+  @keyframes scroll {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+  
+  footer {
+    background-color: #111;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .nav-links {
+      display: none;
+    }
+    .menu-icon {
+      display: block;
+      font-size: 1.5rem;
+    }
+  }
+  
